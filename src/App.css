@@ -1,0 +1,108 @@
+@import "tailwindcss";
+ @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rightt {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes lineUp {
+            from {
+                width: 0%;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Animation classes */
+        .animate-fadeUp {
+            animation: fadeUp 0.8s ease-out both view();
+        }
+
+        .animate-rightt {
+            animation: rightt 0.8s ease-out both view();
+        }
+
+        .animate-lineUp {
+            animation: lineUp 1.5s ease-out both view();
+        }
+
+        /* Custom styles */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .project-card {
+            transition: all 0.5s ease;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            filter: brightness(50%);
+        }
+
+        .project-card:hover {
+            transform: translateY(-25px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            filter: brightness(100%);
+            transition: 0.5s;
+            
+        }
+
+        .skill-bar {
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        input:focus{
+            outline: none;
+        }
+        textarea:focus{
+            outline: none;
+        }
+        button:hover{
+            transition: 0.5s;
+        }
+        button{
+            transition: 0.5s
+        }
+    
