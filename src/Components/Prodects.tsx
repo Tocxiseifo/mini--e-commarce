@@ -16,7 +16,7 @@ import { v4 as uuid } from 'uuid';
 //===============Material UI
 import Container from '@mui/material/Container';
 import SideBar from "./SideBar"
-
+import CardSide from './CartSection'
 const products : Product[] = [
     {
         id:uuid(),
@@ -73,9 +73,11 @@ export default function Products() {
         <>
             <Container maxWidth="md" sx={{background:"white",display:"flex" , flexDirection:'row' , flexWrap:'wrap' , gap:'35px',height:'100vh'}}>
                 <SideBar/>
-                {products.map((t)=>{
-                    return(
-                        <div key={t.id} className="bg-white h-[380px] w-[250px] object-contain flex align-middle text-middle justify-center flex-col   p-5 gap-3  border-black border-4 rounded-2xl">
+                   <CardSide/>
+               <div className="flex flex-row flex-wrap align-middle gap-[15px]">
+                 {products.map((t)=>{
+                     return(
+                         <div key={t.id} className="bg-white h-[380px] w-[250px] object-contain flex align-middle text-middle justify-center flex-col   p-5 gap-3  border-black border-4 rounded-2xl">
                             <img src={t.image} className="h-[170px] w-[370px] object-contain " alt="" />
                             <h2 className="flex text-black font-extrabold text-xl">{t.title} </h2>
                             <h4 className="flex text-black">{t.category}</h4>
@@ -83,8 +85,9 @@ export default function Products() {
                             <button type="submit" className="w-[120px]  h-[40px] text-white text-middle bg-blue-600 rounded-2xl  cursor-pointer">Add To Cart</button>
                         </div>
                     )
-                    })
-                }
+                })
+            }
+            </div>
             </Container>
         </>
     )
