@@ -22,7 +22,7 @@ export default function SideBar() {
                     </select>
                 </div>
                 <h3>Availability</h3>
-                <div className='flex flex-row w-[120] gap-4'>
+                <div className='flex flex-row w-[120] gap-2'>
                     <input type="checkbox"  checked={available} onChange={e => SetAvailable(e.target.checked)}/>
                     available only
                 </div>
